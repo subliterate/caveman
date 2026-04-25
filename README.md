@@ -91,6 +91,16 @@ Real token counts from the Claude API ([reproduce it yourself](benchmarks/)):
 > [!IMPORTANT]
 > Caveman only affects output tokens — thinking/reasoning tokens are untouched. Caveman no make brain smaller. Caveman make *mouth* smaller. Biggest win is **readability and speed**, cost savings are a bonus.
 
+### Reproduce the benchmark table
+
+```bash
+pip install -r benchmarks/requirements.txt
+export ANTHROPIC_API_KEY=...
+python3 benchmarks/run.py --model claude-sonnet-4
+```
+
+The benchmark runner writes raw JSON results to `benchmarks/results/` and refreshes the README table between the benchmark markers.
+
 ### Science back caveman up
 
 A March 2026 paper ["Brevity Constraints Reverse Performance Hierarchies in Language Models"](https://arxiv.org/abs/2604.00025) found that constraining large models to brief responses **improved accuracy by 26 percentage points** on certain benchmarks and completely reversed performance hierarchies. Verbose not always better. Sometimes less word = more correct.
